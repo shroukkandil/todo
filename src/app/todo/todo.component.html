@@ -1,0 +1,41 @@
+<div class="container">
+  <h1>To Do List</h1>
+
+  <!-- To Do List -->
+  <div
+    cdkDropList
+    #todoList="cdkDropList"
+    [cdkDropListData]="todo"
+    [cdkDropListConnectedTo]="[doneList]"
+    (cdkDropListDropped)="drop($event)"
+    class="list"
+  >
+    <div
+      class="item"
+      *ngFor="let task of todo"
+      cdkDrag
+    >
+      {{ task }}
+    </div>
+  </div>
+
+  <h1>Completed</h1>
+
+  <!-- Done List -->
+  <div
+    cdkDropList
+    #doneList="cdkDropList"
+    [cdkDropListData]="done"
+    [cdkDropListConnectedTo]="[todoList]"
+    (cdkDropListDropped)="drop($event)"
+    class="list"
+  >
+    <div
+      class="item"
+      *ngFor="let task of done"
+      cdkDrag
+    >
+      {{ task }}
+    </div>
+  </div>
+</div>    
